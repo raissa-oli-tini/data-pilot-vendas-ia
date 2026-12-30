@@ -1,0 +1,33 @@
+import pandas as pd
+
+
+def compute_kpis(df: pd.DataFrame) -> dict:
+    """Calcula KPIs principais a partir do DataFrame preparado."""
+    total_receita = float(df["receita"].sum())
+    total_unidades = int(df["quantidade"].sum())
+    num_vendas = int(len(df))
+    ticket_medio = float(total_receita / num_vendas) if num_vendas else 0.0
+    return {
+        "receita_total": total_receita,
+        "unidades_vendidas": total_unidades,
+        "numero_vendas": num_vendas,
+        "ticket_medio": ticket_medio,
+    }
+
+
+def revenue_by_category(df: pd.DataFrame) -> pd.DataFrame:
+    """Agrupa receita e unidades por categoria."""
+    return (
+        df.groupby("categoria", as_index=False)
+        .agg(receita=("receita", "sum"), quantidade=("quantidade", "sum"))
+        .sort_values("receita", ascending=False)
+    )
+
+
+def revenue_by_month(df: pd.DataFrame) -> pd.DataFrame:
+    """Agrupa receita mensal para séries temporais."""
+    return (
+        df.groupby("mes", as_index=False)
+        .agg(receita=("receita", "sum"))
+        .sort_values("mes")
+    )

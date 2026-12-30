@@ -1,0 +1,9 @@
+data,categoria,produto,regiao,quantidade,preco_unitario
+2026-01-05,Eletrónicos,Teclado Mecânico,Sudeste,4,350.00
+2026-01-08,Periféricos,Rato Sem Fios,Sul,7,180.00
+2026-01-12,Áudio,Auscultadores Studio,Nordeste,3,620.00
+2026-01-18,Monitores,Monitor 27 IPS,Sudeste,2,1450.00
+2026-01-25,Eletrónicos,Hub USB-C,Centro-Oeste,6,210.00
+2026-02-03,Periféricos,Tapete XL,Norte,9,95.00
+2026-02-11,Áudio,Microfone USB,Sudeste,5,480.00
+2026-02-19,Monitores,Suporte Articulado,Sul,4,310.00
